@@ -141,7 +141,7 @@ footer ul{margin:0;padding:0;list-style:none}footer li a{display:inline-flex;min
 const $=i=>document.getElementById(i);
 const G={k:'Ehl-i Sünnet',s:'Şiîlik',a:'Alevîlik-Bektaşîlik',h:'Diğer mezhepler'};
 // çini panodaki sıra (renkler dağılsın diye)
-const TO='hadis haricilik zeydiyye ibadiyye alevilik murcie imamiyye k maturidiyye mutezile bektasilik kerramiyye ismailiyye nusayrilik esariyye'.split(' ');
+const TO='hadis haricilik zeydiyye ibadiyye alevilik murcie imamiyye k maturidiyye mutezile bektasilik durzilik ismailiyye nusayrilik esariyye'.split(' ');
 // id, ad, grup, hicrî başlangıç, hicrî bitiş, çinideki hicrî tarih, özet, isimler, coğrafya, kavramlar
 const M0=[
 ['hadis','Ehl-i Hadîs (Hanbelîlik)','k',200,1448,'3. yy','Akaid konularında nakle bağlılığı ve kelâmî te’vilden kaçınmayı savundu. Mihne sırasında Ahmed b. Hanbel’in direnişi hareketin simgesi oldu; mirası Hanbelî ve Selefî çevrelerde sürdü.','Ahmed b. Hanbel, Osman b. Saîd ed-Dârimî, İbn Teymiyye','Bağdat, Horasan, Şam','Selef, haberî sıfatlar, bid‘at'],
@@ -156,7 +156,7 @@ const M0=[
 ['haricilik','Hâricîlik','h',37,290,'37','Sıffîn Savaşı’ndaki hakem olayına (tahkim) karşı çıkarak Hz. Ali’nin ordusundan ayrılanlarla başladı. Ezârika, Necedât ve Sufriyye gibi kollara bölündü; ılımlı kolu İbâdiyye dışında zamanla ortadan kalktı.','Abdullah b. Vehb er-Râsibî, Nâfi‘ b. Ezrak, Necde b. Âmir','Irak, İran, Arabistan, Kuzey Afrika','Tahkim, tekfir, büyük günah, imâmet'],
 ['murcie','Mürcie','h',75,390,'1. yy','Hz. Osman ve Hz. Ali hakkındaki hükmü Allah’a bırakan tavırdan doğdu. Ameli imanın tanımının dışında tutması, yeni Müslüman olan topluluklar arasında karşılık buldu.','Hasan b. Muhammed b. Hanefiyye, Zer b. Abdullah, Cehm b. Safvân (tartışmalı)','Kûfe, Horasan, Mâverâünnehir','İrcâ, iman-amel ayrımı'],
 ['mutezile','Mu‘tezile','h',112,648,'2. yy','Basra’da Vâsıl b. Atâ ve Amr b. Ubeyd çevresinde oluştu. Mihne yıllarında (218–234) devlet desteği gördü. Mirası Zeydî ve İmâmî kelâmında etkisini sürdürdü.','Vâsıl b. Atâ, Ebü’l-Hüzeyl el-Allâf, Nazzâm, Kâdî Abdülcebbâr','Basra, Bağdat, Rey, Hârizm','Beş esas (usûl-i hamse), adl, halku’l-Kur’ân'],
-['kerramiyye','Kerrâmiyye','h',236,627,'3. yy','Muhammed b. Kerrâm’ın zühd çağrısıyla Horasan’da yayıldı. Hankahları ve Gazneli desteğiyle güçlendi; Moğol istilası sonrasında izleri silindi.','Muhammed b. Kerrâm, Muhammed b. Heysam','Nîşâbur, Herat, Gur, Kudüs','İmanın ikrar oluşu, teşbih ve tecsim tartışması'],
+['durzilik','Dürzîlik','h',408,1448,'408','Fâtımî halifesi Hâkim-Biemrillâh döneminde İsmâiliyye içinden doğdu; davet 408’de Kahire’de açıkça ilan edildi. Öğretinin kurucusu Hamza b. Ali’dir, adını ise Derezî’den alır. Davet 435’te kapandı; topluluk bugün de yaşamaktadır.','Hamza b. Ali, Muhammed b. İsmâil ed-Derezî, Bahâeddin el-Muktenâ','Mısır (başlangıçta), Lübnan, Suriye, Filistin','Tevhid, Resâilü’l-hikme, tenâsüh (takammus), ukkāl ve cühhâl'],
 ['nusayrilik','Nusayrîlik','h',256,1448,'3. yy','Muhammed b. Nusayr’a nispet edilir; öğretisinin yayılmasında Hasîbî’nin rolü belirleyicidir. Mensupları günümüzde daha çok Arap Alevîleri adıyla anılır.','Muhammed b. Nusayr, Hüseyin b. Hamdân el-Hasîbî, Taberânî','Irak, Suriye, Hatay ve Çukurova','Bâtınî te’vil, bâb']
 ];
 // eser, müellif, tür, açıklama
@@ -232,7 +232,7 @@ $('clear').addEventListener('click',()=>{st.m='';st.max=0;src();$('q').focus()})
 $('kaynaklar').addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b||!(b.dataset.c||b.dataset.d))return;const s=S[b.dataset.c],t=s?s[1]+', '+s[0]:cite(D[b.dataset.d]);try{await navigator.clipboard.writeText(t);b.textContent='Kopyalandı'}catch{b.textContent='Kopyalanamadı'}setTimeout(()=>b.textContent='Künyeyi kopyala',1800)});
 mq.addEventListener('change',tiles);
 async function load(){
-  try{const x=await fetch('makaleler.json');if(!x.ok)throw 0;const j=await x.json();D0=j.makaleler;
+  try{const x=await fetch('makaleler.json');if(!x.ok)throw 0;const j=await x.json();D0=j.makaleler.map(a=>({...a,m:a.m.filter(i=>M0.some(x=>x[0]===i))}));
     const Y=[...new Set(D0.map(a=>a.y))].sort((a,b)=>b-a);
     $('yr').append(...Y.map(y=>new Option(y,y)));
     $('dpn').textContent=`${D0.length.toLocaleString('tr')} kayıt, ${Y.at(-1)}–${Y[0]}. Son güncelleme: ${j.guncelleme}. Başlıklar makalenin kaynak sayfasına gider.`;apply()}
