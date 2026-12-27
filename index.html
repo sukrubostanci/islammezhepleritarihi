@@ -67,6 +67,12 @@ nav .brand{font:700 20px Alegreya,Georgia,serif;margin-right:auto}
 dl{margin:0;display:grid;gap:10px}dt{font-weight:700}dd{margin:0}
 .note{font-size:15px;color:var(--soft);margin-top:18px}
 
+.chips .sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px}
+.hbar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:12px}.hbar .chips{margin:0}.hbar label{font-weight:700}.hbar select{font:16px "Alegreya Sans",sans-serif;height:44px;margin-left:8px;padding:0 10px;border:1px solid var(--soft);border-radius:4px;background:var(--bg);color:var(--ink)}
+.hscroll{overflow-x:auto;background:var(--sea);border-radius:4px}#hsvg{--sea:light-dark(#d3e9f0,#14264f);display:block;width:100%;min-width:760px;background:var(--sea)}
+#hsvg path{fill:light-dark(#f7f5ee,#2a3866);stroke:light-dark(#a9b3bd,#5a6aa0);stroke-width:.8;vector-effect:non-scaling-stroke}#hsvg [data-u]{cursor:pointer}#hsvg path[data-u]{fill:light-dark(#fff,#34457c)}#hsvg path[data-u]:hover,#hsvg path.on{fill:light-dark(#ffe3a6,#6a5a2c)}
+#hsvg circle{stroke:#fff;vector-effect:non-scaling-stroke;stroke-width:1.5}#hsvg text{font-family:"Alegreya Sans",sans-serif;font-weight:500;text-anchor:middle;fill:var(--soft);pointer-events:none}
+#hp h3{font-size:26px;margin:24px 0 8px}#hp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 32px}#hp li{padding:12px 0;border-top:1px solid var(--line)}#hp li a{font-size:15px}
 .method{background:#0f6a73;color:#fff}
 .method ol{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px}
 .method ol li{display:grid;gap:8px;align-content:start}
@@ -89,7 +95,7 @@ input{font:16px "Alegreya Sans",sans-serif;height:44px;padding:0 14px;border:1px
 footer{background:var(--cobalt);color:#fff}
 footer a{color:#fff}
 footer .in{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px 64px}
-footer h2{margin-bottom:14px}
+footer h2{margin-bottom:14px}.kim{margin-bottom:18px}.kim>*{display:block}.kim b{font:700 24px/1.25 Alegreya,Georgia,serif}
 footer ul{margin:0;padding:0;list-style:none}footer li a{display:inline-flex;min-height:44px;align-items:center}
 @media(max-width:940px){.hero{grid-template-columns:minmax(0,1fr)}.tiles{height:auto}.say{padding:24px max(5vw,16px) 40px}.works ul{grid-template-columns:minmax(0,1fr)}.find{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){nav .brand{width:100%}nav{gap:0 18px}.axis,.row{grid-template-columns:128px minmax(0,1fr);gap:10px}.row{font-size:16px}.more,.method ol,footer .in{grid-template-columns:minmax(0,1fr)}.more{padding-inline:12px}.src li{grid-template-columns:minmax(0,1fr)}.copy{justify-self:start}.src .hide{grid-column:1}.axis i:nth-child(even){display:none}}
@@ -98,7 +104,7 @@ footer ul{margin:0;padding:0;list-style:none}footer li a{display:inline-flex;min
 </head>
 <body>
 <header class="top">
-<nav aria-label="Ana menü"><a class="brand" href="#giris">Mezhepler Tarihi Araştırmaları</a><a href="#mezhepler">Mezhepler</a><a href="#yontem">Yöntem</a><a href="#kaynaklar">Kaynaklar</a><a href="#iletisim">İletişim</a></nav>
+<nav aria-label="Ana menü"><a class="brand" href="#giris">Mezhepler Tarihi Araştırmaları</a><a href="#mezhepler">Mezhepler</a><a href="#harita">Harita</a><a href="#yontem">Yöntem</a><a href="#kaynaklar">Kaynaklar</a><a href="#iletisim">İletişim</a></nav>
 <div class="hero" id="giris">
 <div class="say"><h1>İslam mezheplerinin tarihi, kaynaklarıyla birlikte</h1>
 <p>İtikadî ve siyasî mezheplerin doğuşu, yayılışı ve birbirleriyle ilişkisi üzerine araştırmalar. Bir mezhep seçerek başlayın.</p>
@@ -112,6 +118,15 @@ footer ul{margin:0;padding:0;list-style:none}footer li a{display:inline-flex;min
 <div class="axis" aria-hidden="true"><span>Hicrî yıl</span><div id="axis"></div></div>
 <div id="rows"></div>
 <p class="note">Tarihler hicrîdir. Başlangıç ve bitişler yaklaşıktır: mezhepler çoğunlukla tek bir olayla değil, uzun bir süreçte teşekkül etmiştir.</p>
+</div></section>
+
+<section class="band" id="harita"><div class="in">
+<div class="head"><h2>Mezhepler bugün nerede?</h2><p>Bir mezhep seçin veya haritada bir ülkeye dokunun. Noktalar o mezhebin varlığını gösterir, nüfusunu veya sınırını göstermez.</p></div>
+<div class="chips" id="hm" role="group" aria-label="Mezhep seçimi"></div>
+<div class="hbar"><label for="hu">Ülke <select id="hu"><option value="">Seçin</option></select></label><div class="chips" role="group" aria-label="Harita alanı"><button data-v="0" aria-pressed="true">Orta bölge</button><button data-v="1" aria-pressed="false">Dünya</button></div></div>
+<div class="hscroll" id="hs"><svg id="hsvg" role="img" aria-label="Mezheplerin bugün bulunduğu ülkeleri gösteren harita. Aynı bilgiler ülke ve mezhep seçimiyle aşağıda liste olarak açılır."></svg></div>
+<div id="hp" aria-live="polite"></div>
+<p class="note">Ülke sınırları gösterim amaçlıdır. Kaynağı bulunamayan yerler haritaya konmamıştır. Altlık: Natural Earth.</p>
 </div></section>
 
 <section class="band method" id="yontem"><div class="in">
@@ -139,7 +154,7 @@ footer ul{margin:0;padding:0;list-style:none}footer li a{display:inline-flex;min
 
 </main>
 <footer class="band" id="iletisim"><div class="in">
-<div><h2>İletişim</h2><p>Görüş, düzeltme ve ortak çalışma önerileri için yazabilirsiniz: <a href="mailto:sukrubostanci@aybu.edu.tr">sukrubostanci@aybu.edu.tr</a></p></div>
+<div><h2>İletişim</h2><p class="kim"><span>Siteyi hazırlayan</span><b>Arş. Gör. Şükrü BOSTANCI</b><span>Ankara Yıldırım Beyazıt Üniversitesi</span></p><p>Görüş, düzeltme ve ortak çalışma önerileri için yazabilirsiniz: <a href="mailto:sukrubostanci@aybu.edu.tr">sukrubostanci@aybu.edu.tr</a></p></div>
 <ul><li><a href="#mezhepler">Mezhep zaman çizelgesi</a></li><li><a href="#kaynaklar">Kaynakça taraması</a></li><li><a href="#giris">Sayfanın başına dön</a></li></ul>
 </div></footer>
 <script>
@@ -195,7 +210,7 @@ function apply(){
   M=M0.map(m=>m.map((v,i)=>i===1||i>4?val(`m.${m[0]}.${i}`,v):v));
   S=S0.map(s=>Object.assign(s.map((v,i)=>i===2?v:val(`s.${slug(s[0])}.${i}`,v)),{key:slug(s[0])}));
   D=D0.map(a=>{const id=aid(a),p='a.'+id;return {...a,id,off:p+'.off' in X,t:val(p+'.t',a.t),a:[val(p+'.a',a.a.join(', '))],j:val(p+'.j',a.j)}}).filter(a=>st.ed||!a.off);
-  tiles();rows();src()}
+  tiles();rows();src();harita()}
 const A=0,B=1448,pc=y=>(y-A)/(B-A)*100;
 $('axis').innerHTML=[100,300,500,700,900,1100,1300].map(y=>`<i style="left:${pc(y)}%">${y}</i>`).join('');
 
@@ -214,6 +229,27 @@ function tiles(){
 function rows(){
   $('rows').innerHTML=Object.entries(G).map(([g,ad])=>`<h3 class="grp" id="g-${g}" tabindex="-1"><span class="${g}"></span>${ad}</h3>`+M.filter(m=>m[2]===g).map(m=>{const on=st.open===m[0];
     return `<button class="row" id="r-${m[0]}" data-id="${m[0]}" aria-expanded="${on}" aria-controls="d-${m[0]}"><span><span ${at(`m.${m[0]}.1`)}>${esc(m[1])}</span></span><span class="track"><span class="bar ${m[2]}" style="left:${pc(m[3])}%;width:${pc(m[4])-pc(m[3])}%"></span></span></button><div class="more" id="d-${m[0]}"${on?'':' hidden'}><p ${at(`m.${m[0]}.6`)}>${esc(m[6])}</p><dl><div><dt>Öne çıkan isimler</dt><dd ${at(`m.${m[0]}.7`)}>${esc(m[7])}</dd></div><div><dt>Coğrafya</dt><dd ${at(`m.${m[0]}.8`)}>${esc(m[8])}</dd></div><div><dt>Temel kavramlar</dt><dd ${at(`m.${m[0]}.9`)}>${esc(m[9])}</dd></div></dl>${D.some(a=>a.m.includes(m[0]))?`<button class="copy" data-m="${m[0]}">Makaleler (${D.filter(a=>a.m.includes(m[0])).length})</button>`:''}</div>`}).join('')).join('')}
+// harita> veriler harita.json dosyasında: k kaynaklar, n [ülke, mezhep, x, y, yer, kaynak], u ülke çizimleri, r diğer karalar
+const HD={vehhabilik:'Vehhâbîlik',yezidilik:'Yezîdîlik',bahailik:'Bahâîlik',kadiyanilik:'Kādiyânîlik'},HC={k:'#1d3f9c',s:'#128a94',a:'#1f7a4d',h:'#c93a25',d:'#8a4a9e'};
+const HL=[['Fas',-6.6,31.6],['Cezayir',2.5,28],['Libya',17.5,26.3],['Mısır',29.5,26.3],['Türkiye',34,37.4],['Suudi Arabistan',44.5,21.8],['İran',55,31.2],['Afganistan',65.3,33.6],['Pakistan',67.5,27.6],['Hindistan',78.5,20.5],['Yemen',47.5,15.8],['Umman',56,20.4],['Irak',42.7,32.7],['Kazakistan',66,46]];
+let H=null,hu='',hm='',hv=0;
+const hn=i=>HD[i]||M.find(m=>m[0]===i)?.[1]||i,hg=i=>HD[i]?'d':M0.find(m=>m[0]===i)[2];
+function harita(){if(!H)return;
+  const V=[[-115,-480,920,445],[-1480,-740,2820,900]][hv],z=V[2]/Math.max($('hsvg').clientWidth,1),L=H.n.filter(r=>(!hm||r[1]===hm)&&(!hu||r[0]===hu)),on=new Set(hm||hu?L.map(r=>r[0]):[]);
+  const ids=[...M0.map(m=>m[0]),...Object.keys(HD)].filter(i=>H.n.some(r=>r[1]===i));
+  $('hm').innerHTML=`<button data-m="" aria-pressed="${!hm}">Tümü</button>`+ids.map(i=>`<button data-m="${i}" aria-pressed="${hm===i}"><span class="sw" style="background:${HC[hg(i)]};box-shadow:0 0 0 1.5px #fff"></span>${esc(hn(i))}</button>`).join('');
+  $('hsvg').setAttribute('viewBox',V.join(' '));
+  $('hsvg').innerHTML=`<path d="${esc(H.r)}"/>`+Object.entries(H.u).map(([u,d])=>`<path data-u="${esc(u)}"${on.has(u)?' class="on"':''} d="${esc(d)}"><title>${esc(u)}</title></path>`).join('')+(hv?'':HL.map(([t,x,y])=>`<text x="${x*8.66}" y="${-y*10}" font-size="${14*z}">${t}</text>`).join(''))+L.map(r=>`<circle data-u="${esc(r[0])}" cx="${+r[2]}" cy="${+r[3]}" r="${(hm?7.5:5.5)*z}" fill="${HC[hg(r[1])]}"><title>${esc(r[0])}: ${esc(hn(r[1]))}</title></circle>`).join('');
+  $('hu').value=hu;document.querySelectorAll('#harita [data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===hv));
+  $('hp').innerHTML=hm||hu?`<h3>${esc(hu||hn(hm))}</h3><ul>${L.map(r=>`<li><b>${esc(hu?hn(r[1]):r[0])}</b>${r[4]?'<br>'+esc(r[4]):''}<br><a href="${esc(H.k[r[5]][1])}">${esc(H.k[r[5]][0])}</a></li>`).join('')}</ul>`:''}
+$('hm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hm=b.dataset.m;hu='';harita();$('hm').querySelector('[aria-pressed=true]').focus({preventScroll:true})});
+$('hu').addEventListener('change',e=>{hu=e.target.value;hm='';harita()});
+$('hsvg').addEventListener('click',e=>{const p=e.target.closest('[data-u]');hu=p&&p.dataset.u!==hu?p.dataset.u:'';if(hu)hm='';harita()});
+document.querySelectorAll('#harita [data-v]').forEach(b=>b.addEventListener('click',()=>{hv=+b.dataset.v;harita();orta()}));
+const orta=()=>{const s=$('hs');s.scrollLeft=(s.scrollWidth-s.clientWidth)*(hv?.62:.5)};
+const hro=new ResizeObserver(()=>harita());
+(async()=>{try{const x=await fetch('harita.json');if(!x.ok)throw 0;H=await x.json();$('hu').append(...Object.keys(H.u).sort((a,b)=>a.localeCompare(b,'tr')).map(u=>new Option(u,u)));hro.observe($('hs'));harita();orta()}catch{$('hp').textContent='Harita yüklenemedi. Sayfayı yenileyip yeniden deneyin.'}})();
+// <harita
 const norm=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f‘’']/g,'').replace(/ı/g,'i');
 function src(){
   $('kinds').innerHTML=[['','Tümü'],['klasik','Klasik'],['modern','Modern'],['em','e-Makâlât'],['dp','Dergiler'],...(D0.some(a=>a.s==='isam')?[['isam','İSAM']]:[])].map(([k,v])=>`<button data-k="${k}" aria-pressed="${st.k===k}">${v}</button>`).join('');
