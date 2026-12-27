@@ -51,13 +51,14 @@ nav .brand{font:700 20px Alegreya,Georgia,serif;margin-right:auto}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .chips button,.copy{font:500 16px "Alegreya Sans",sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
-.axis,.row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:center}
+.axis,.row{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:center}
 .axis{font-size:14px;color:var(--soft)}
 .axis div{position:relative;height:24px}
 .axis i{position:absolute;font-style:normal;transform:translateX(-50%)}
 .row{width:100%;min-height:46px;padding:0;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:500 18px "Alegreya Sans",sans-serif;text-align:left;cursor:pointer}
 .row:hover,.row[aria-expanded=true]{background:var(--pale)}
-.row>span:first-child{padding-left:8px}
+.row>span:first-child{padding:4px 0 4px 28px;position:relative;line-height:1.2}.row>span:first-child::before{content:"";position:absolute;left:10px;top:50%;width:7px;height:7px;border:solid var(--soft);border-width:0 2px 2px 0;transform:translateY(-50%) rotate(-45deg)}.row[aria-expanded=true]>span:first-child::before{transform:translateY(-70%) rotate(45deg)}
+.grp{display:flex;align-items:center;gap:10px;margin:28px 0 10px;font-size:26px}.grp span{width:14px;height:14px;border-radius:2px}
 .track{position:relative;height:18px}
 .bar{position:absolute;top:0;bottom:0;border-radius:2px}
 .h{background:var(--red)}.s{background:var(--turq)}.k{background:light-dark(#1d3f9c,#6f97f5)}
@@ -90,7 +91,7 @@ footer .in{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32
 footer h2{margin-bottom:14px}
 footer ul{margin:0;padding:0;list-style:none}footer li a{display:inline-flex;min-height:44px;align-items:center}
 @media(max-width:940px){.hero{grid-template-columns:minmax(0,1fr)}.say{padding:24px max(5vw,16px) 40px}.works ul{grid-template-columns:minmax(0,1fr)}.find{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){nav .brand{width:100%}nav{gap:0 18px}.axis,.row{grid-template-columns:112px minmax(0,1fr);gap:10px}.row{font-size:16px}.more,.method ol,footer .in{grid-template-columns:minmax(0,1fr)}.more{padding-inline:12px}.src li{grid-template-columns:minmax(0,1fr)}.copy{justify-self:start}.src .hide{grid-column:1}.axis i:nth-child(even){display:none}}
+@media(max-width:640px){nav .brand{width:100%}nav{gap:0 18px}.axis,.row{grid-template-columns:128px minmax(0,1fr);gap:10px}.row{font-size:16px}.more,.method ol,footer .in{grid-template-columns:minmax(0,1fr)}.more{padding-inline:12px}.src li{grid-template-columns:minmax(0,1fr)}.copy{justify-self:start}.src .hide{grid-column:1}.axis i:nth-child(even){display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -106,11 +107,10 @@ footer ul{margin:0;padding:0;list-style:none}footer li a{display:inline-flex;min
 </header>
 <main>
 <section class="band" id="mezhepler"><div class="in">
-<div class="head"><h2>On iki mezhep, on dört yüzyıl</h2><p>Çubuklar mezhebin ayrı bir topluluk veya ekol olarak izlenebildiği dönemi gösterir. Ayrıntı için satıra dokunun.</p></div>
-<div class="chips" id="groups"></div>
-<div class="axis" aria-hidden="true"><span>Miladî yıl</span><div id="axis"></div></div>
+<div class="head"><h2>Mezhepler</h2></div>
+<div class="axis" aria-hidden="true"><span>Hicrî yıl</span><div id="axis"></div></div>
 <div id="rows"></div>
-<p class="note">Tarihler hicrî/miladî verilmiştir. Başlangıç ve bitişler yaklaşıktır: mezhepler çoğunlukla tek bir olayla değil, uzun bir süreçte teşekkül etmiştir.</p>
+<p class="note">Tarihler hicrîdir. Başlangıç ve bitişler yaklaşıktır: mezhepler çoğunlukla tek bir olayla değil, uzun bir süreçte teşekkül etmiştir.</p>
 </div></section>
 
 <section class="band method" id="yontem"><div class="in">
@@ -123,10 +123,10 @@ footer ul{margin:0;padding:0;list-style:none}footer li a{display:inline-flex;min
 </ol></div></section>
 
 <section class="band" id="kaynaklar"><div class="in">
-<div class="head"><h2>Temel kaynaklar</h2><p>Klasik makâlât ve fırak eserleri ile modern araştırmalardan bir seçki ve DergiPark’ta yayımlanan güncel makaleler.</p></div>
+<div class="head"><h2>Temel kaynaklar</h2><p>Klasik makâlât ve fırak eserleri ile modern araştırmalardan bir seçki ve akademik dergilerden derlenen makaleler.</p></div>
 <div class="find"><label for="q">Eser, müellif veya konu ara<input id="q" type="search" autocomplete="off" placeholder="Örneğin Şehristânî"></label><div class="chips" id="kinds"></div></div>
 <ul class="src" id="src"></ul>
-<div id="dpbox"><div class="dph"><h3 id="dph" tabindex="-1">DergiPark makaleleri</h3><label class="yr" for="yr">Yıl <select id="yr"><option value="">Tüm yıllar</option></select></label><button class="copy" id="clear" hidden>Tüm kaynaklara dön</button></div>
+<div id="dpbox"><div class="dph"><h3 id="dph" tabindex="-1">Makaleler</h3><label class="yr" for="yr">Yıl <select id="yr"><option value="">Tüm yıllar</option></select></label><button class="copy" id="clear" hidden>Tüm kaynaklara dön</button></div>
 <p class="note" id="dpn">Makaleler yükleniyor…</p>
 <ul class="src" id="arts"></ul><button class="copy" id="all"></button></div><p id="none" role="status" class="note"></p>
 </div></section>
@@ -139,21 +139,23 @@ footer ul{margin:0;padding:0;list-style:none}footer li a{display:inline-flex;min
 <script>
 {
 const $=i=>document.getElementById(i);
-const G={h:'Hâricî gelenek',s:'Şiî gelenek',k:'Kelâm ve hadis ekolleri'};
-// id, ad, grup, başlangıç, bitiş, çinideki tarih, özet, isimler, coğrafya, kavramlar
+const G={k:'Ehl-i Sünnet',s:'Şiîlik',h:'Diğer mezhepler'};
+// çini panodaki sıra (renkler dağılsın diye)
+const TO='hadis haricilik zeydiyye ibadiyye murcie maturidiyye mutezile imamiyye ismailiyye kerramiyye esariyye nusayrilik'.split(' ');
+// id, ad, grup, hicrî başlangıç, hicrî bitiş, çinideki hicrî tarih, özet, isimler, coğrafya, kavramlar
 const M0=[
-['haricilik','Hâricîlik','h',657,900,'37/657','Sıffîn Savaşı’ndaki hakem olayına (tahkim) karşı çıkarak Hz. Ali’nin ordusundan ayrılanlarla başladı. Ezârika, Necedât ve Sufriyye gibi kollara bölündü; ılımlı kolu İbâdiyye dışında zamanla ortadan kalktı.','Abdullah b. Vehb er-Râsibî, Nâfi‘ b. Ezrak, Necde b. Âmir','Irak, İran, Arabistan, Kuzey Afrika','Tahkim, tekfir, büyük günah, imâmet'],
-['ibadiyye','İbâdiyye','h',684,2026,'1./7. yy','Adını Abdullah b. İbâd’dan alır; ilmî kuruluşunda Câbir b. Zeyd’in payı büyüktür. Aşırı Hâricî kollardan ayrılarak Basra’da teşekkül etti ve bugün de yaşamaktadır.','Abdullah b. İbâd, Câbir b. Zeyd, Ebû Ubeyde Müslim','Basra, Umman, Cezayir (Mzab), Libya, Tunus (Cerbe)','Küfrân-ı nimet, velâyet ve berâet, kitmân'],
-['murcie','Mürcie','k',695,1000,'1./7. yy','Hz. Osman ve Hz. Ali hakkındaki hükmü Allah’a bırakan tavırdan doğdu. Ameli imanın tanımının dışında tutması, yeni Müslüman olan topluluklar arasında karşılık buldu.','Hasan b. Muhammed b. Hanefiyye, Zer b. Abdullah, Cehm b. Safvân (tartışmalı)','Kûfe, Horasan, Mâverâünnehir','İrcâ, iman-amel ayrımı'],
-['mutezile','Mu‘tezile','k',730,1250,'2./8. yy','Basra’da Vâsıl b. Atâ ve Amr b. Ubeyd çevresinde oluştu. Mihne yıllarında (218–234/833–848) devlet desteği gördü. Mirası Zeydî ve İmâmî kelâmında etkisini sürdürdü.','Vâsıl b. Atâ, Ebü’l-Hüzeyl el-Allâf, Nazzâm, Kâdî Abdülcebbâr','Basra, Bağdat, Rey, Hârizm','Beş esas (usûl-i hamse), adl, halku’l-Kur’ân'],
-['zeydiyye','Zeydiyye','s',740,2026,'122/740','Zeyd b. Ali’nin Kûfe’de Emevîlere karşı kıyamıyla başlar. İmâmeti, Hz. Fâtıma soyundan gelip hakkını açıkça talep eden ehil kişiye bağlar.','Zeyd b. Ali, Kāsım er-Ressî, Hâdî-İlelhak Yahyâ','Kûfe, Taberistan, Yemen','Hurûc, mefdûlün imâmeti'],
-['ismailiyye','İsmâiliyye','s',765,2026,'148/765','Ca‘fer es-Sâdık’ın ölümünden sonra imâmeti oğlu İsmâil’in soyunda sürdürenlerce oluştu. Fâtımî Devleti’ni (297–567/909–1171) kurdu; 487/1094’te Nizârî ve Müsta‘lî kollarına ayrıldı.','Ubeydullah el-Mehdî, Hamîdüddin el-Kirmânî, Nâsır-ı Hüsrev, Hasan Sabbâh','Kuzey Afrika, Mısır, Suriye, İran, Yemen, Hindistan','Zâhir ve bâtın, da‘vet, te’vil'],
-['imamiyye','İmâmiyye','s',874,2026,'260/874','On iki imam inancı, on birinci imamın 260/874’te ölümünün ardından belirginleşti. Büyük gaybet 329/941’de başlar. Safevîlerle birlikte İran’ın resmî mezhebi oldu.','Küleynî, Şeyh Müfîd, Şerîf el-Murtazâ, Ebû Ca‘fer et-Tûsî','Irak, İran, Lübnan, Bahreyn, Azerbaycan','Nas, ismet, gaybet, mehdî'],
-['nusayrilik','Nusayrîlik','s',870,2026,'3./9. yy','Muhammed b. Nusayr’a nispet edilir; öğretisinin yayılmasında Hasîbî’nin rolü belirleyicidir. Mensupları günümüzde daha çok Arap Alevîleri adıyla anılır.','Muhammed b. Nusayr, Hüseyin b. Hamdân el-Hasîbî, Taberânî','Irak, Suriye, Hatay ve Çukurova','Bâtınî te’vil, bâb'],
-['hadis','Ehl-i hadîs','k',780,2026,'3./9. yy','Akaid konularında nakle bağlılığı ve kelâmî te’vilden kaçınmayı savundu. Mihne sırasında Ahmed b. Hanbel’in direnişi hareketin simgesi oldu; mirası Hanbelî ve Selefî çevrelerde sürdü.','Ahmed b. Hanbel, Osman b. Saîd ed-Dârimî, İbn Teymiyye','Bağdat, Horasan, Şam','Selef, haberî sıfatlar, bid‘at'],
-['kerramiyye','Kerrâmiyye','k',850,1230,'3./9. yy','Muhammed b. Kerrâm’ın zühd çağrısıyla Horasan’da yayıldı. Hankahları ve Gazneli desteğiyle güçlendi; Moğol istilası sonrasında izleri silindi.','Muhammed b. Kerrâm, Muhammed b. Heysam','Nîşâbur, Herat, Gur, Kudüs','İmanın ikrar oluşu, teşbih ve tecsim tartışması'],
-['esariyye','Eş‘ariyye','k',912,2026,'4./10. yy','Mu‘tezile’den ayrılan Ebü’l-Hasan el-Eş‘arî’ye (ö. 324/935-36) dayanır. Sünnî akaidi kelâm yöntemiyle savundu; Nizâmiye medreseleriyle geniş bir alana yayıldı.','Eş‘arî, Bâkıllânî, Cüveynî, Gazzâlî, Fahreddin er-Râzî','Irak, Horasan, Şam, Mısır, Mağrib','Kesb, kelâm-ı nefsî, sıfatlar'],
-['maturidiyye','Mâtürîdiyye','k',930,2026,'4./10. yy','Ebû Hanîfe’nin itikadî mirasını sistemleştiren Ebû Mansûr el-Mâtürîdî’ye (ö. 333/944) dayanır. Hanefîlikle birlikte Türk topluluklarında ve Osmanlı coğrafyasında yayıldı.','Mâtürîdî, Ebü’l-Muîn en-Nesefî, Nûreddin es-Sâbûnî','Semerkant, Buhara, Anadolu, Balkanlar, Hindistan','Tekvîn, aklın bilgi değeri, irâde-i cüz’iyye']
+['hadis','Ehl-i Hadîs (Hanbelîlik)','k',200,1448,'3. yy','Akaid konularında nakle bağlılığı ve kelâmî te’vilden kaçınmayı savundu. Mihne sırasında Ahmed b. Hanbel’in direnişi hareketin simgesi oldu; mirası Hanbelî ve Selefî çevrelerde sürdü.','Ahmed b. Hanbel, Osman b. Saîd ed-Dârimî, İbn Teymiyye','Bağdat, Horasan, Şam','Selef, haberî sıfatlar, bid‘at'],
+['maturidiyye','Mâtürîdîlik','k',318,1448,'4. yy','Ebû Hanîfe’nin itikadî mirasını sistemleştiren Ebû Mansûr el-Mâtürîdî’ye (ö. 333) dayanır. Hanefîlikle birlikte Türk topluluklarında ve Osmanlı coğrafyasında yayıldı.','Mâtürîdî, Ebü’l-Muîn en-Nesefî, Nûreddin es-Sâbûnî','Semerkant, Buhara, Anadolu, Balkanlar, Hindistan','Tekvîn, aklın bilgi değeri, irâde-i cüz’iyye'],
+['esariyye','Eş‘arîlik','k',300,1448,'4. yy','Mu‘tezile’den ayrılan Ebü’l-Hasan el-Eş‘arî’ye (ö. 324) dayanır. Sünnî akaidi kelâm yöntemiyle savundu; Nizâmiye medreseleriyle geniş bir alana yayıldı.','Eş‘arî, Bâkıllânî, Cüveynî, Gazzâlî, Fahreddin er-Râzî','Irak, Horasan, Şam, Mısır, Mağrib','Kesb, kelâm-ı nefsî, sıfatlar'],
+['zeydiyye','Zeydiyye','s',122,1448,'122','Zeyd b. Ali’nin Kûfe’de Emevîlere karşı kıyamıyla başlar. İmâmeti, Hz. Fâtıma soyundan gelip hakkını açıkça talep eden ehil kişiye bağlar.','Zeyd b. Ali, Kāsım er-Ressî, Hâdî-İlelhak Yahyâ','Kûfe, Taberistan, Yemen','Hurûc, mefdûlün imâmeti'],
+['imamiyye','İmâmiyye','s',260,1448,'260','On iki imam inancı, on birinci imamın 260’ta ölümünün ardından belirginleşti. Büyük gaybet 329’da başlar. Safevîlerle birlikte İran’ın resmî mezhebi oldu.','Küleynî, Şeyh Müfîd, Şerîf el-Murtazâ, Ebû Ca‘fer et-Tûsî','Irak, İran, Lübnan, Bahreyn, Azerbaycan','Nas, ismet, gaybet, mehdî'],
+['ismailiyye','İsmâiliyye','s',148,1448,'148','Ca‘fer es-Sâdık’ın ölümünden sonra imâmeti oğlu İsmâil’in soyunda sürdürenlerce oluştu. Fâtımî Devleti’ni (297–567) kurdu; 487’de Nizârî ve Müsta‘lî kollarına ayrıldı.','Ubeydullah el-Mehdî, Hamîdüddin el-Kirmânî, Nâsır-ı Hüsrev, Hasan Sabbâh','Kuzey Afrika, Mısır, Suriye, İran, Yemen, Hindistan','Zâhir ve bâtın, da‘vet, te’vil'],
+['ibadiyye','İbâdîlik','h',65,1448,'1. yy','Adını Abdullah b. İbâd’dan alır; ilmî kuruluşunda Câbir b. Zeyd’in payı büyüktür. Aşırı Hâricî kollardan ayrılarak Basra’da teşekkül etti ve bugün de yaşamaktadır.','Abdullah b. İbâd, Câbir b. Zeyd, Ebû Ubeyde Müslim','Basra, Umman, Cezayir (Mzab), Libya, Tunus (Cerbe)','Küfrân-ı nimet, velâyet ve berâet, kitmân'],
+['haricilik','Hâricîlik','h',37,290,'37','Sıffîn Savaşı’ndaki hakem olayına (tahkim) karşı çıkarak Hz. Ali’nin ordusundan ayrılanlarla başladı. Ezârika, Necedât ve Sufriyye gibi kollara bölündü; ılımlı kolu İbâdiyye dışında zamanla ortadan kalktı.','Abdullah b. Vehb er-Râsibî, Nâfi‘ b. Ezrak, Necde b. Âmir','Irak, İran, Arabistan, Kuzey Afrika','Tahkim, tekfir, büyük günah, imâmet'],
+['murcie','Mürcie','h',75,390,'1. yy','Hz. Osman ve Hz. Ali hakkındaki hükmü Allah’a bırakan tavırdan doğdu. Ameli imanın tanımının dışında tutması, yeni Müslüman olan topluluklar arasında karşılık buldu.','Hasan b. Muhammed b. Hanefiyye, Zer b. Abdullah, Cehm b. Safvân (tartışmalı)','Kûfe, Horasan, Mâverâünnehir','İrcâ, iman-amel ayrımı'],
+['mutezile','Mu‘tezile','h',112,648,'2. yy','Basra’da Vâsıl b. Atâ ve Amr b. Ubeyd çevresinde oluştu. Mihne yıllarında (218–234) devlet desteği gördü. Mirası Zeydî ve İmâmî kelâmında etkisini sürdürdü.','Vâsıl b. Atâ, Ebü’l-Hüzeyl el-Allâf, Nazzâm, Kâdî Abdülcebbâr','Basra, Bağdat, Rey, Hârizm','Beş esas (usûl-i hamse), adl, halku’l-Kur’ân'],
+['kerramiyye','Kerrâmiyye','h',236,627,'3. yy','Muhammed b. Kerrâm’ın zühd çağrısıyla Horasan’da yayıldı. Hankahları ve Gazneli desteğiyle güçlendi; Moğol istilası sonrasında izleri silindi.','Muhammed b. Kerrâm, Muhammed b. Heysam','Nîşâbur, Herat, Gur, Kudüs','İmanın ikrar oluşu, teşbih ve tecsim tartışması'],
+['nusayrilik','Nusayrîlik','h',256,1448,'3. yy','Muhammed b. Nusayr’a nispet edilir; öğretisinin yayılmasında Hasîbî’nin rolü belirleyicidir. Mensupları günümüzde daha çok Arap Alevîleri adıyla anılır.','Muhammed b. Nusayr, Hüseyin b. Hamdân el-Hasîbî, Taberânî','Irak, Suriye, Hatay ve Çukurova','Bâtınî te’vil, bâb']
 ];
 // eser, müellif, tür, açıklama
 const S0=[
@@ -174,10 +176,10 @@ const S0=[
 // Makaleler makaleler.json dosyasında: {guncelleme, makaleler:[...]}, satır başına bir kayıt
 let D0=[];const DP='https://dergipark.org.tr';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const cite=a=>`${a.a[0]?a.a.join(', ')+', ':''}“${a.t}”, ${a.j}${a.v?' '+a.v:''}${a.n?(a.v?'/':' ')+a.n:''} (${a.y})${a.p?', '+a.p:''}. ${a.d?'https://doi.org/'+a.d:DP+a.u}`;
-const st={g:'',open:'haricilik',q:'',k:'',m:'',y:'',max:0,ed:false,key:'',val:''};
+const cite=a=>`${a.a[0]?a.a.join(', ')+', ':''}“${a.t}”, ${a.j}${a.v?' '+a.v:''}${a.n?(a.v?'/':' ')+a.n:''} (${a.y})${a.p?', '+a.p:''}. ${a.d?'https://doi.org/'+a.d:link(a)}`;
+const st={open:'hadis',q:'',k:'',m:'',y:'',max:0,ed:false,key:'',val:''};
 const X={};let M=M0,S=S0,D=[];
-const slug=t=>norm(t).replace(/[^a-z0-9]+/g,'-').slice(0,80),aid=a=>a.u.split('/').pop();
+const slug=t=>norm(t).replace(/[^a-z0-9]+/g,'-').slice(0,80),aid=a=>a.i||a.u.split('/').pop(),link=a=>/^https?:/.test(a.u)?a.u:DP+a.u;
 const base={};
 const val=(k,d)=>{base[k]=d;return typeof X[k]==='string'?X[k]:d};
 const at=k=>'';
@@ -186,8 +188,8 @@ function apply(){
   S=S0.map(s=>Object.assign(s.map((v,i)=>i===2?v:val(`s.${slug(s[0])}.${i}`,v)),{key:slug(s[0])}));
   D=D0.map(a=>{const id=aid(a),p='a.'+id;return {...a,id,off:p+'.off' in X,t:val(p+'.t',a.t),a:[val(p+'.a',a.a.join(', '))],j:val(p+'.j',a.j)}}).filter(a=>st.ed||!a.off);
   tiles();rows();src()}
-const A=600,B=2026,pc=y=>(y-A)/(B-A)*100;
-$('axis').innerHTML=[700,900,1100,1300,1500,1700,1900].map(y=>`<i style="left:${pc(y)}%">${y}</i>`).join('');
+const A=0,B=1448,pc=y=>(y-A)/(B-A)*100;
+$('axis').innerHTML=[100,300,500,700,900,1100,1300].map(y=>`<i style="left:${pc(y)}%">${y}</i>`).join('');
 
 const star=(cx,cy,R)=>Array.from({length:16},(_,i)=>{const r=i%2?R*.7654:R,a=i*Math.PI/8;return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}).join(' ');
 const F={h:['#c93a25','#fff'],s:['#fff','#1d3f9c'],k:['#1d3f9c','#fff']};
@@ -196,29 +198,27 @@ function tiles(){
   const C=mq.matches?3:4,R=12/C,W=C*200,H=R*200;let o='';
   for(let x=0;x<=C;x++)for(let y=0;y<=R;y++){const X=x*200,Y=y*200;
     o+=`<g transform="translate(${X} ${Y})" fill="none" stroke="#fff" stroke-width="2.5">`+[0,90,180,270].map(a=>`<path transform="rotate(${a})" d="M0-10C-20-30-14-52 0-70C14-52 20-30 0-10Z" fill="#a9dfe0" stroke="none"/><path transform="rotate(${a+45})" d="M0-8L0-34" opacity=".8"/>`).join('')+`<circle r="9" fill="#c93a25" stroke="none"/></g>`}
-  M.forEach((m,i)=>{const x=i%C*200+100,y=(i/C|0)*200+100,[f,t]=F[m[2]];
-    o+=`<g role="button" tabindex="0" data-id="${m[0]}" aria-label="${esc(m[1])}, ${esc(m[5])}"><polygon points="${star(x,y,98)}" fill="${f}" stroke="#fff" stroke-width="4"/><polygon class="o" points="${star(x,y,84)}" stroke="${t}"/><text x="${x}" y="${y+2}" fill="${t}">${esc(m[1])}</text><text class="y" x="${x}" y="${y+27}" fill="${t}">${esc(m[5])}</text></g>`});
+  TO.forEach((id,i)=>{const m=M.find(v=>v[0]===id),x=i%C*200+100,y=(i/C|0)*200+100,[f,t]=F[m[2]];
+    o+=`<g role="button" tabindex="0" data-id="${m[0]}" aria-label="${esc(m[1])}, ${esc(m[5])}"><polygon points="${star(x,y,98)}" fill="${f}" stroke="#fff" stroke-width="4"/><polygon class="o" points="${star(x,y,84)}" stroke="${t}"/><text x="${x}" y="${y+2}" fill="${t}">${esc(m[1].replace(/\s*\(.*/,''))}</text><text class="y" x="${x}" y="${y+27}" fill="${t}">${esc(m[5])}</text></g>`});
   $('tiles').setAttribute('viewBox',`0 0 ${W} ${H}`);$('tiles').innerHTML=o}
 function rows(){
-  $('groups').innerHTML=[['','Tümü'],...Object.entries(G)].map(([k,v])=>`<button data-g="${k}" aria-pressed="${st.g===k}">${v}</button>`).join('');
-  $('rows').innerHTML=M.filter(m=>!st.g||m[2]===st.g).sort((a,b)=>a[3]-b[3]).map(m=>{const on=st.open===m[0];
-    return `<button class="row" id="r-${m[0]}" data-id="${m[0]}" aria-expanded="${on}" aria-controls="d-${m[0]}"><span><span ${at(`m.${m[0]}.1`)}>${esc(m[1])}</span></span><span class="track"><span class="bar ${m[2]}" style="left:${pc(m[3])}%;width:${pc(m[4])-pc(m[3])}%"></span></span></button><div class="more" id="d-${m[0]}"${on?'':' hidden'}><p ${at(`m.${m[0]}.6`)}>${esc(m[6])}</p><dl><div><dt>Öne çıkan isimler</dt><dd ${at(`m.${m[0]}.7`)}>${esc(m[7])}</dd></div><div><dt>Coğrafya</dt><dd ${at(`m.${m[0]}.8`)}>${esc(m[8])}</dd></div><div><dt>Temel kavramlar</dt><dd ${at(`m.${m[0]}.9`)}>${esc(m[9])}</dd></div></dl>${D.some(a=>a.m.includes(m[0]))?`<button class="copy" data-m="${m[0]}">Makaleler (${D.filter(a=>a.m.includes(m[0])).length})</button>`:''}</div>`}).join('')}
+  $('rows').innerHTML=Object.entries(G).map(([g,ad])=>`<h3 class="grp"><span class="${g}"></span>${ad}</h3>`+M.filter(m=>m[2]===g).map(m=>{const on=st.open===m[0];
+    return `<button class="row" id="r-${m[0]}" data-id="${m[0]}" aria-expanded="${on}" aria-controls="d-${m[0]}"><span><span ${at(`m.${m[0]}.1`)}>${esc(m[1])}</span></span><span class="track"><span class="bar ${m[2]}" style="left:${pc(m[3])}%;width:${pc(m[4])-pc(m[3])}%"></span></span></button><div class="more" id="d-${m[0]}"${on?'':' hidden'}><p ${at(`m.${m[0]}.6`)}>${esc(m[6])}</p><dl><div><dt>Öne çıkan isimler</dt><dd ${at(`m.${m[0]}.7`)}>${esc(m[7])}</dd></div><div><dt>Coğrafya</dt><dd ${at(`m.${m[0]}.8`)}>${esc(m[8])}</dd></div><div><dt>Temel kavramlar</dt><dd ${at(`m.${m[0]}.9`)}>${esc(m[9])}</dd></div></dl>${D.some(a=>a.m.includes(m[0]))?`<button class="copy" data-m="${m[0]}">Makaleler (${D.filter(a=>a.m.includes(m[0])).length})</button>`:''}</div>`}).join('')).join('')}
 const norm=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f‘’']/g,'').replace(/ı/g,'i');
 function src(){
-  $('kinds').innerHTML=[['','Tümü'],['klasik','Klasik'],['modern','Modern'],['em','e-Makâlât'],['dp','DergiPark']].map(([k,v])=>`<button data-k="${k}" aria-pressed="${st.k===k}">${v}</button>`).join('');
+  $('kinds').innerHTML=[['','Tümü'],['klasik','Klasik'],['modern','Modern'],['em','e-Makâlât'],['dp','Dergiler'],...(D0.some(a=>a.s==='isam')?[['isam','İSAM']]:[])].map(([k,v])=>`<button data-k="${k}" aria-pressed="${st.k===k}">${v}</button>`).join('');
   const n=norm(st.q.trim()),L=S.filter(s=>!st.m&&!st.y&&(!st.k||s[2]===st.k)&&norm(s.join(' ')).includes(n));
   $('src').innerHTML=L.map(s=>`<li><div><b ${at(`s.${s.key}.0`)}>${esc(s[0])}</b><div ${at(`s.${s.key}.1`)}>${esc(s[1])}</div></div><span ${at(`s.${s.key}.3`)}>${esc(s[3])}</span><button class="copy" data-c="${S.indexOf(s)}">Künyeyi kopyala</button></li>`).join('');
-  const E=D.filter(a=>(!st.k||st.k==='dp'||st.k==='em'&&a.u.startsWith('/tr/pub/emakalat/'))&&(!st.y||a.y==st.y)&&(!st.m||a.m.includes(st.m))&&norm([a.t,a.j,a.y,...a.a,...a.m.map(i=>M.find(x=>x[0]===i)[1])].join(' ')).includes(n)),W=E.slice(0,Math.max(st.max,n||st.m||st.y||st.k?50:10));
+  const E=D.filter(a=>(!st.k||st.k==='isam'&&a.s==='isam'||st.k==='dp'&&a.s!=='isam'||st.k==='em'&&a.u.startsWith('/tr/pub/emakalat/'))&&(!st.y||a.y==st.y)&&(!st.m||a.m.includes(st.m))&&(!n||(a.q??=norm([a.t,a.j,a.y,...a.a,...a.m.map(i=>M.find(x=>x[0]===i)[1])].join(' '))).includes(n))),W=E.slice(0,Math.max(st.max,n||st.m||st.y||st.k?50:10));
   $('dpbox').hidden=!E.length&&!st.y&&D0.length>0;$('yr').value=st.y;$('src').hidden=!L.length;
-  $('dph').textContent=st.m?M.find(x=>x[0]===st.m)[1]+' üzerine makaleler':st.k==='em'?'e-Makâlât makaleleri':'DergiPark makaleleri';
+  $('dph').textContent=st.m?M.find(x=>x[0]===st.m)[1]+' üzerine makaleler':st.k==='em'?'e-Makâlât makaleleri':st.k==='dp'?'Dergi makaleleri':st.k==='isam'?'İSAM makaleleri':'Makaleler';
   $('clear').hidden=!st.m;
-  $('arts').innerHTML=W.map(a=>`<li${a.off?' class="off"':''}><div><a href="${esc(DP+a.u)}"><b lang="tr" ${at(`a.${a.id}.t`)}>${esc(a.t)}</b></a><div ${at(`a.${a.id}.a`)}>${esc(a.a[0])}</div></div><span><span ${at(`a.${a.id}.j`)}>${esc(a.j)}</span>, ${esc(a.y)}<br>${esc(a.k)}</span><button class="copy" data-d="${D.indexOf(a)}">Künyeyi kopyala</button></li>`).join('');
+  $('arts').innerHTML=W.map(a=>`<li${a.off?' class="off"':''}><div><a href="${esc(link(a))}"><b lang="tr" ${at(`a.${a.id}.t`)}>${esc(a.t)}</b></a><div ${at(`a.${a.id}.a`)}>${esc(a.a[0])}</div></div><span><span ${at(`a.${a.id}.j`)}>${esc(a.j)}</span>, ${esc(a.y)}<br>${esc(a.k)}</span><button class="copy" data-d="${D.indexOf(a)}">Künyeyi kopyala</button></li>`).join('');
   $('all').hidden=W.length===E.length;$('all').textContent=`Daha fazla göster (${W.length}/${E.length})`;
   $('none').textContent=L.length||E.length||!D0.length?'':'Bu aramayla eşleşen kaynak yok. Daha kısa bir sözcük deneyin.'}
-function pick(id){st.g='';st.open=id;rows();$('r-'+id).scrollIntoView({block:'center'});$('r-'+id).focus({preventScroll:true})}
+function pick(id){st.open=id;rows();$('r-'+id).scrollIntoView({block:'center'});$('r-'+id).focus({preventScroll:true})}
 $('tiles').addEventListener('click',e=>{const g=e.target.closest('[data-id]');if(g)pick(g.dataset.id)});
 $('tiles').addEventListener('keydown',e=>{const g=e.target.closest('[data-id]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.id)}});
-$('groups').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.g=b.dataset.g;rows();$('groups').querySelector('[aria-pressed=true]').focus()}});
 $('rows').addEventListener('click',e=>{const x=e.target.closest('[data-m]');if(x){Object.assign(st,{m:x.dataset.m,q:'',k:'',y:'',max:0});$('q').value='';src();$('dpbox').scrollIntoView();$('dph').focus({preventScroll:true});return}const b=e.target.closest('.row');if(b){const id=b.dataset.id;st.open=st.open===id?'':id;rows();$('r-'+id).focus({preventScroll:true})}});
 $('kinds').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.k=b.dataset.k;st.m='';st.max=0;src();$('kinds').querySelector('[aria-pressed=true]').focus()}});
 $('q').addEventListener('input',e=>{st.q=e.target.value;st.m='';st.max=0;src()});
@@ -231,7 +231,7 @@ async function load(){
   try{const x=await fetch('makaleler.json');if(!x.ok)throw 0;const j=await x.json();D0=j.makaleler;
     const Y=[...new Set(D0.map(a=>a.y))].sort((a,b)=>b-a);
     $('yr').append(...Y.map(y=>new Option(y,y)));
-    $('dpn').textContent=`${D0.length} kayıt, ${Y.at(-1)}–${Y[0]}. Son güncelleme: ${j.guncelleme}. Başlıklar makalenin DergiPark sayfasına gider.`;apply()}
+    $('dpn').textContent=`${D0.length.toLocaleString('tr')} kayıt, ${Y.at(-1)}–${Y[0]}. Son güncelleme: ${j.guncelleme}. Başlıklar makalenin kaynak sayfasına gider.`;apply()}
   catch{$('dpn').textContent='Makaleler yüklenemedi. Sayfayı yenileyip yeniden deneyin.'}}
 $('q').value='';apply();load();
 }
