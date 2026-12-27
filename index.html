@@ -58,7 +58,7 @@ nav .brand{font:700 20px Alegreya,Georgia,serif;margin-right:auto}
 .row{width:100%;min-height:46px;padding:0;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:500 18px "Alegreya Sans",sans-serif;text-align:left;cursor:pointer}
 .row:hover,.row[aria-expanded=true]{background:var(--pale)}
 .row>span:first-child{padding:4px 0 4px 28px;position:relative;line-height:1.2}.row>span:first-child::before{content:"";position:absolute;left:10px;top:50%;width:7px;height:7px;border:solid var(--soft);border-width:0 2px 2px 0;transform:translateY(-50%) rotate(-45deg)}.row[aria-expanded=true]>span:first-child::before{transform:translateY(-70%) rotate(45deg)}
-.grp{display:flex;align-items:center;gap:10px;margin:28px 0 10px;font-size:26px}.grp span{width:14px;height:14px;border-radius:2px}
+.grp{display:flex;align-items:center;gap:10px;margin:28px 0 10px;font-size:26px}.grp b{font:inherit}.grp span{flex:none;width:14px;height:14px;border-radius:2px}
 .track{position:relative;height:18px}
 .bar{position:absolute;top:0;bottom:0;border-radius:2px}
 .h{background:var(--red)}.s{background:var(--turq)}.k{background:light-dark(#1d3f9c,#6f97f5)}.a{background:light-dark(#1f7a4d,#4fb583)}
@@ -160,7 +160,7 @@ footer ul{margin:0;padding:0;list-style:none}footer li a{display:inline-flex;min
 <script>
 {
 const $=i=>document.getElementById(i);
-const G={k:'Ehl-i Sünnet',s:'Şiîlik',h:'Diğer mezhepler'};
+const G={k:'Ehl-i Sünnet',s:'Şiîlik',h:'Diğer Mezhepler/Gelenekler'};
 // çini panodaki sıra (renkler dağılsın diye)
 const TO='hadis haricilik zeydiyye ibadiyye alevilik murcie imamiyye k maturidiyye mutezile bektasilik durzilik ismailiyye nusayrilik esariyye'.split(' ');
 // id, ad, grup, hicrî başlangıç, hicrî bitiş, çinideki hicrî tarih, özet, isimler, coğrafya, kavramlar
@@ -201,13 +201,17 @@ let D0=[];const DP='https://dergipark.org.tr';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const cite=a=>`${a.a[0]?a.a.join(', ')+', ':''}“${a.t}”, ${a.j}${a.v?' '+a.v:''}${a.n?(a.v?'/':' ')+a.n:''} (${a.y})${a.p?', '+a.p:''}. ${a.d?'https://doi.org/'+a.d:link(a)}`;
 const st={open:'hadis',q:'',k:'',m:'',y:'',max:0,ed:false,key:'',val:''};
-const X={};let M=M0,S=S0,D=[];
+const X={};let M=M0,MS=[],S=S0,D=[];
 const slug=t=>norm(t).replace(/[^a-z0-9]+/g,'-').slice(0,80),aid=a=>a.i||a.u.split('/').pop(),link=a=>/^https?:/.test(a.u)?a.u:DP+a.u;
 const base={};
 const val=(k,d)=>{base[k]=d;return typeof X[k]==='string'?X[k]:d};
 const at=k=>'';
+// Mezheplerin düzeni: X['y.duzen'] = {l:[[id,grup,başlangıç,bitiş,(eklenenlerde) ad,çini tarihi]…], s:[silinenler]}
+const gr=g=>g==='a'?'h':g,ga=g=>val('g.'+g,G[g]),bul=i=>M.find(m=>m[0]===i)||MS.find(m=>m[0]===i);
+function duzen(){let d={};try{d=JSON.parse(X['y.duzen'])||{}}catch{}const l=d.l||[],s=d.s||[],v=new Set([...l,...s].map(x=>x[0]));return {l:[...l,...M0.filter(m=>!v.has(m[0])).map(m=>[m[0],m[2],m[3],m[4]])],s}}
+const satir=x=>(M0.find(m=>m[0]===x[0])||[x[0],x[4],'','','',x[5],'','','','']).map((v,i)=>i===1||i>4?val(`m.${x[0]}.${i}`,v):i>1?x[i-1]:v);
 function apply(){
-  M=M0.map(m=>m.map((v,i)=>i===1||i>4?val(`m.${m[0]}.${i}`,v):v));
+  const dz=duzen();M=dz.l.map(satir);MS=dz.s.map(satir);if(st.m&&!M.some(m=>m[0]===st.m))st.m='';
   S=S0.map(s=>Object.assign(s.map((v,i)=>i===2?v:val(`s.${slug(s[0])}.${i}`,v)),{key:slug(s[0])}));
   D=D0.map(a=>{const id=aid(a),p='a.'+id;return {...a,id,off:p+'.off' in X,t:val(p+'.t',a.t),a:[val(p+'.a',a.a.join(', '))],j:val(p+'.j',a.j)}}).filter(a=>st.ed||!a.off);
   tiles();rows();src();harita()}
@@ -217,18 +221,21 @@ $('axis').innerHTML=[100,300,500,700,900,1100,1300].map(y=>`<i style="left:${pc(
 const star=(cx,cy,R)=>Array.from({length:16},(_,i)=>{const r=i%2?R*.7654:R,a=i*Math.PI/8;return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}).join(' ');
 const F={h:['#c93a25','#fff'],a:['#1f7a4d','#fff'],s:['#fff','#1d3f9c'],k:['#1d3f9c','#fff']};
 const mq=matchMedia('(max-width:560px)');
+const kisa=m=>m[1].replace(/\s*\(.*/,'');
 function tiles(){
-  const C=mq.matches?3:5,R=TO.length/C,W=C*200,H=R*200;let o='';
+  const T=[...TO.filter(i=>G[i]||M.some(m=>m[0]===i)),...M.map(m=>m[0]).filter(i=>!TO.includes(i))],C=mq.matches?3:5,R=Math.ceil(T.length/C),W=C*200,H=R*200;let o='';
   const D8=(x,y)=>`<polygon points="${star(x,y,98)}" fill="#a9dfe0" stroke="#fff" stroke-width="4"/>`;
   for(let x=0;x<C;x++)o+=D8(x*200+100,-100)+D8(x*200+100,H+100);
   for(let x=0;x<=C;x++)for(let y=-1;y<=R+1;y++){const X=x*200,Y=y*200;
     o+=`<g transform="translate(${X} ${Y})" fill="none" stroke="#fff" stroke-width="2.5">`+[0,90,180,270].map(a=>`<path transform="rotate(${a})" d="M0-10C-20-30-14-52 0-70C14-52 20-30 0-10Z" fill="#a9dfe0" stroke="none"/><path transform="rotate(${a+45})" d="M0-8L0-34" opacity=".8"/>`).join('')+`<circle r="9" fill="#c93a25" stroke="none"/></g>`}
-  TO.forEach((id,i)=>{const m=M.find(v=>v[0]===id),x=i%C*200+100,y=(i/C|0)*200+100;if(!m){o+=`<g role="button" tabindex="0" data-id="${id}" aria-label="${G[id]} başlığına git"><polygon points="${star(x,y,98)}" fill="${F[id][0]}" stroke="#fff" stroke-width="4"/><polygon class="o" points="${star(x,y,84)}" stroke="${F[id][1]}"/><text x="${x}" y="${y+8}" fill="${F[id][1]}">${G[id]}</text></g>`;return}const [f,t]=F[m[2]];
-    o+=`<g role="button" tabindex="0" data-id="${m[0]}" aria-label="${esc(m[1])}, ${esc(m[5])}"><polygon points="${star(x,y,98)}" fill="${f}" stroke="#fff" stroke-width="4"/><polygon class="o" points="${star(x,y,84)}" stroke="${t}"/><text x="${x}" y="${y+2}" fill="${t}">${esc(m[1].replace(/\s*\(.*/,''))}</text><text class="y" x="${x}" y="${y+27}" fill="${t}">${esc(m[5])}</text></g>`});
+  for(let i=T.length;i<R*C;i++)o+=D8(i%C*200+100,(i/C|0)*200+100);
+  T.forEach((id,i)=>{const m=M.find(v=>v[0]===id),x=i%C*200+100,y=(i/C|0)*200+100;if(!m){o+=`<g role="button" tabindex="0" data-id="${id}" aria-label="${esc(ga(id))} başlığına git"><polygon points="${star(x,y,98)}" fill="${F[id][0]}" stroke="#fff" stroke-width="4"/><polygon class="o" points="${star(x,y,84)}" stroke="${F[id][1]}"/><text x="${x}" y="${y+8}" fill="${F[id][1]}">${esc(ga(id))}</text></g>`;return}const [f,t]=F[m[2]];
+    o+=`<g role="button" tabindex="0" data-id="${m[0]}" aria-label="${esc(m[1])}, ${esc(m[5])}"><polygon points="${star(x,y,98)}" fill="${f}" stroke="#fff" stroke-width="4"/><polygon class="o" points="${star(x,y,84)}" stroke="${t}"/><text x="${x}" y="${y+2}" fill="${t}"${kisa(m).length>15?` style="font-size:${360/kisa(m).length}px"`:''}>${esc(kisa(m))}</text><text class="y" x="${x}" y="${y+27}" fill="${t}">${esc(m[5])}</text></g>`});
   $('tiles').setAttribute('viewBox',`0 0 ${W} ${H}`);$('tiles').innerHTML=o}
+const BOS='Yazmak için dokunun';
 function rows(){
-  $('rows').innerHTML=Object.entries(G).map(([g,ad])=>`<h3 class="grp" id="g-${g}" tabindex="-1"><span class="${g}"></span>${ad}</h3>`+M.filter(m=>m[2]===g||g==='h'&&m[2]==='a').map(m=>{const on=st.open===m[0];
-    return `<button class="row" id="r-${m[0]}" data-id="${m[0]}" aria-expanded="${on}" aria-controls="d-${m[0]}"><span><span ${at(`m.${m[0]}.1`)}>${esc(m[1])}</span></span><span class="track"><span class="bar ${m[2]}" style="left:${pc(m[3])}%;width:${pc(m[4])-pc(m[3])}%"></span></span></button><div class="more" id="d-${m[0]}"${on?'':' hidden'}><p ${at(`m.${m[0]}.6`)}>${esc(m[6])}</p><dl><div><dt>Öne çıkan isimler</dt><dd ${at(`m.${m[0]}.7`)}>${esc(m[7])}</dd></div><div><dt>Coğrafya</dt><dd ${at(`m.${m[0]}.8`)}>${esc(m[8])}</dd></div><div><dt>Temel kavramlar</dt><dd ${at(`m.${m[0]}.9`)}>${esc(m[9])}</dd></div></dl>${D.some(a=>a.m.includes(m[0]))?`<button class="copy" data-m="${m[0]}">Makaleler (${D.filter(a=>a.m.includes(m[0])).length})</button>`:''}</div>`}).join('')).join('')}
+  $('rows').innerHTML=Object.keys(G).map(g=>`<h3 class="grp" id="g-${g}" tabindex="-1"><span class="${g}"></span><b ${at(`g.${g}`)}>${esc(ga(g))}</b></h3>`+M.filter(m=>gr(m[2])===g).map(m=>{const on=st.open===m[0];
+    return `<button class="row" id="r-${m[0]}" data-id="${m[0]}" aria-expanded="${on}" aria-controls="d-${m[0]}"><span><span ${at(`m.${m[0]}.1`)}>${esc(m[1])}</span></span><span class="track"><span class="bar ${m[2]}" style="left:${pc(m[3])}%;width:${pc(m[4])-pc(m[3])}%"></span></span></button><div class="more" id="d-${m[0]}"${on?'':' hidden'}>${m[6]||st.ed?`<p ${at(`m.${m[0]}.6`)}>${esc(m[6]||BOS)}</p>`:''}<dl>${['Öne çıkan isimler','Coğrafya','Temel kavramlar'].map((b,i)=>m[i+7]||st.ed?`<div><dt>${b}</dt><dd ${at(`m.${m[0]}.${i+7}`)}>${esc(m[i+7]||BOS)}</dd></div>`:'').join('')}</dl>${D.some(a=>a.m.includes(m[0]))?`<button class="copy" data-m="${m[0]}">Makaleler (${D.filter(a=>a.m.includes(m[0])).length})</button>`:''}</div>`}).join('')).join('')}
 // harita> veriler harita.json dosyasında: k kaynaklar, n [ülke, mezhep, x, y, yer, kaynaklar (+ ile); N/E = kitap ve sayfa], u ülke çizimleri, r diğer karalar
 const HD={vehhabilik:'Vehhâbîlik',yezidilik:'Yezîdîlik',bahailik:'Bahâîlik',kadiyanilik:'Kādiyânîlik'},HC={k:'#1d3f9c',s:'#128a94',a:'#1f7a4d',h:'#c93a25',d:'#8a4a9e'};
 // görünüm: ad, viewBox, yatay kaydırma, ülke adları [ad, boylam, enlem]
@@ -238,13 +245,13 @@ const HV=[['Orta bölge',[-115,-480,920,445],.5,[['Fas',-6.6,30.6],['Cezayir',2,
 ['Avrupa',[-150,-640,560,335],.5,[['İngiltere',-1.5,53.4],['Fransa',2.6,45],['Almanya',10.3,51.2],['Portekiz',-8.1,40.6],['Norveç',8.5,61.4],['İsveç',15.5,62],['Arnavutluk',18.2,39.6],['Bosna-Hersek',17.7,44.8],['Bulgaristan',25.2,42.8],['Romanya',25,45.8],['Yunanistan',22.4,37.4],['Türkiye',33,38.6],['Rusya',40,57.5],['Kıbrıs',33,34.3]]],
 ['Dünya',[-1480,-740,2820,1190],.62,[]]];
 let H=null,hu='',hm='',hv=0;
-const hn=i=>HD[i]||M.find(m=>m[0]===i)?.[1]||i,hg=i=>HD[i]?'d':M0.find(m=>m[0]===i)[2];
+const hn=i=>HD[i]||bul(i)?.[1]||i,hg=i=>HD[i]?'d':bul(i)[2];
 function harita(){if(!H)return;
   const V=HV[hv][1],z=V[2]/Math.max($('hsvg').clientWidth,1),L=H.n.filter(r=>(!hm||r[1]===hm)&&(!hu||r[0]===hu)),on=new Set(hm||hu?L.map(r=>r[0]):[]);
   // üst üste binen noktaları aralar
   const P=L.map(r=>[+r[2],+r[3]]),dun=hv===4&&!hm&&!hu,ar=(hm?16.5:dun?7:12.5)*z,mx=(dun?7:16)*z;
   for(let t=0;t<60;t++){let k=0;for(let i=0;i<P.length;i++)for(let j=0;j<i;j++){const dx=P[i][0]-P[j][0]||.01*(i-j),dy=P[i][1]-P[j][1],d=Math.hypot(dx,dy);if(d<ar){const f=(ar-d)/2/d;P[i][0]+=dx*f;P[i][1]+=dy*f;P[j][0]-=dx*f;P[j][1]-=dy*f;k=1}}P.forEach((p,i)=>{const o=L[i],dx=p[0]-o[2],dy=p[1]-o[3],d=Math.hypot(dx,dy);if(d>mx){p[0]=o[2]+dx*mx/d;p[1]=o[3]+dy*mx/d}});if(!k)break}
-  const ids=[...M0.map(m=>m[0]),...Object.keys(HD)].filter(i=>H.n.some(r=>r[1]===i));
+  const ids=[...M.map(m=>m[0]),...MS.map(m=>m[0]),...Object.keys(HD)].filter(i=>H.n.some(r=>r[1]===i));
   $('hm').innerHTML=`<button data-m="" aria-pressed="${!hm}">Tümü</button>`+ids.map(i=>`<button data-m="${i}" aria-pressed="${hm===i}"><span class="sw" style="background:${HC[hg(i)]};box-shadow:0 0 0 1.5px #fff"></span>${esc(hn(i))}</button>`).join('');
   $('hsvg').setAttribute('viewBox',V.join(' '));
   $('hsvg').innerHTML=`<path d="${esc(H.r)}"/>`+Object.entries(H.u).map(([u,d])=>`<path data-u="${esc(u)}"${on.has(u)?' class="on"':''} d="${esc(d)}"><title>${esc(u)}</title></path>`).join('')+(HV[hv][3].map(([t,x,y])=>`<text x="${x*8.66}" y="${-y*10}" font-size="${14*z}">${t}</text>`).join(''))+L.map((r,i)=>`<circle data-u="${esc(r[0])}" cx="${P[i][0].toFixed(1)}" cy="${P[i][1].toFixed(1)}" r="${(hm?7.5:dun?4:5.5)*z}" fill="${HC[hg(r[1])]}"><title>${esc(r[0])}: ${esc(hn(r[1]))}</title></circle>`).join('');
@@ -266,7 +273,7 @@ function src(){
   $('kinds').innerHTML=[['','Tümü'],['klasik','Klasik'],['modern','Modern'],['em','e-Makâlât'],['dp','Dergiler'],...(D0.some(a=>a.s==='isam')?[['isam','İSAM']]:[])].map(([k,v])=>`<button data-k="${k}" aria-pressed="${st.k===k}">${v}</button>`).join('');
   const n=norm(st.q.trim()),L=S.filter(s=>!st.m&&!st.y&&(!st.k||s[2]===st.k)&&norm(s.join(' ')).includes(n));
   $('src').innerHTML=L.map(s=>`<li><div><b ${at(`s.${s.key}.0`)}>${esc(s[0])}</b><div ${at(`s.${s.key}.1`)}>${esc(s[1])}</div></div><span ${at(`s.${s.key}.3`)}>${esc(s[3])}</span><button class="copy" data-c="${S.indexOf(s)}">Künyeyi kopyala</button></li>`).join('');
-  const E=D.filter(a=>(!st.k||st.k==='isam'&&a.s==='isam'||st.k==='dp'&&a.s!=='isam'||st.k==='em'&&a.u.startsWith('/tr/pub/emakalat/'))&&(!st.y||a.y==st.y)&&(!st.m||a.m.includes(st.m))&&(!n||(a.q??=norm([a.t,a.j,a.y,...a.a,...a.m.map(i=>M.find(x=>x[0]===i)[1])].join(' '))).includes(n))),W=E.slice(0,Math.max(st.max,n||st.m||st.y||st.k?50:10));
+  const E=D.filter(a=>(!st.k||st.k==='isam'&&a.s==='isam'||st.k==='dp'&&a.s!=='isam'||st.k==='em'&&a.u.startsWith('/tr/pub/emakalat/'))&&(!st.y||a.y==st.y)&&(!st.m||a.m.includes(st.m))&&(!n||(a.q??=norm([a.t,a.j,a.y,...a.a,...a.m.map(i=>bul(i)[1])].join(' '))).includes(n))),W=E.slice(0,Math.max(st.max,n||st.m||st.y||st.k?50:10));
   $('dpbox').hidden=!E.length&&!st.y&&D0.length>0;$('yr').value=st.y;$('src').hidden=!L.length;
   $('dph').textContent=st.m?M.find(x=>x[0]===st.m)[1]+' üzerine makaleler':st.k==='em'?'e-Makâlât makaleleri':st.k==='dp'?'Dergi makaleleri':st.k==='isam'?'İSAM makaleleri':'Makaleler';
   $('clear').hidden=!st.m;
