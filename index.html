@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>İslam Mezhepleri Tarihi Araştırmaları</title>
-<meta name="description" content="İslam mezheplerinin tarihi üzerine Türkçe araştırma sitesi: on iki mezhebin zaman çizelgesi, klasik ve modern kaynaklar, DergiPark makaleleri.">
+<meta name="description" content="İslam mezheplerinin tarihi üzerine Türkçe araştırma sitesi: mezheplerin zaman çizelgesi, klasik ve modern kaynaklar, akademik makaleler.">
 <link rel="canonical" href="https://islammezhepleritarihi.com/">
 <link rel="icon" href="simge.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="İslam Mezhepleri Tarihi Araştırmaları">
-<meta property="og:description" content="İslam mezheplerinin tarihi üzerine Türkçe araştırma sitesi: on iki mezhebin zaman çizelgesi, klasik ve modern kaynaklar, DergiPark makaleleri.">
+<meta property="og:description" content="İslam mezheplerinin tarihi üzerine Türkçe araştırma sitesi: mezheplerin zaman çizelgesi, klasik ve modern kaynaklar, akademik makaleler.">
 <meta property="og:url" content="https://islammezhepleritarihi.com/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Alegreya+Sans:wght@400;500;700&display=swap">
@@ -41,7 +41,7 @@ nav .brand{font:700 20px Alegreya,Georgia,serif;margin-right:auto}
 .say p{font-size:19px}
 .btn{justify-self:start;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:#fff;color:#1d3f9c!important;font-weight:700;text-decoration:none;border-radius:4px}
 .btn:hover{background:#ddf2f2}
-.tiles{background:var(--turq);display:block;width:100%;height:auto}
+.tiles{background:var(--turq);display:block;width:100%;height:100%}
 .tiles g[role=button]{cursor:pointer;outline:none}
 .tiles .o{fill:none;stroke-width:2;opacity:.55}
 .tiles g[role=button]:hover .o,.tiles g[role=button]:focus-visible .o{opacity:1;stroke-width:6}
@@ -61,7 +61,7 @@ nav .brand{font:700 20px Alegreya,Georgia,serif;margin-right:auto}
 .grp{display:flex;align-items:center;gap:10px;margin:28px 0 10px;font-size:26px}.grp span{width:14px;height:14px;border-radius:2px}
 .track{position:relative;height:18px}
 .bar{position:absolute;top:0;bottom:0;border-radius:2px}
-.h{background:var(--red)}.s{background:var(--turq)}.k{background:light-dark(#1d3f9c,#6f97f5)}
+.h{background:var(--red)}.s{background:var(--turq)}.k{background:light-dark(#1d3f9c,#6f97f5)}.a{background:light-dark(#1f7a4d,#4fb583)}
 .more{background:var(--pale);padding:12px 24px 28px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px 40px}
 .more[hidden]{display:none}
 dl{margin:0;display:grid;gap:10px}dt{font-weight:700}dd{margin:0}
@@ -90,7 +90,7 @@ footer a{color:#fff}
 footer .in{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px 64px}
 footer h2{margin-bottom:14px}
 footer ul{margin:0;padding:0;list-style:none}footer li a{display:inline-flex;min-height:44px;align-items:center}
-@media(max-width:940px){.hero{grid-template-columns:minmax(0,1fr)}.say{padding:24px max(5vw,16px) 40px}.works ul{grid-template-columns:minmax(0,1fr)}.find{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:940px){.hero{grid-template-columns:minmax(0,1fr)}.tiles{height:auto}.say{padding:24px max(5vw,16px) 40px}.works ul{grid-template-columns:minmax(0,1fr)}.find{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){nav .brand{width:100%}nav{gap:0 18px}.axis,.row{grid-template-columns:128px minmax(0,1fr);gap:10px}.row{font-size:16px}.more,.method ol,footer .in{grid-template-columns:minmax(0,1fr)}.more{padding-inline:12px}.src li{grid-template-columns:minmax(0,1fr)}.copy{justify-self:start}.src .hide{grid-column:1}.axis i:nth-child(even){display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -139,9 +139,9 @@ footer ul{margin:0;padding:0;list-style:none}footer li a{display:inline-flex;min
 <script>
 {
 const $=i=>document.getElementById(i);
-const G={k:'Ehl-i Sünnet',s:'Şiîlik',h:'Diğer mezhepler'};
+const G={k:'Ehl-i Sünnet',s:'Şiîlik',a:'Alevîlik-Bektaşîlik',h:'Diğer mezhepler'};
 // çini panodaki sıra (renkler dağılsın diye)
-const TO='hadis haricilik zeydiyye ibadiyye murcie maturidiyye mutezile imamiyye ismailiyye kerramiyye esariyye nusayrilik'.split(' ');
+const TO='hadis haricilik zeydiyye ibadiyye alevilik murcie imamiyye - maturidiyye mutezile bektasilik kerramiyye ismailiyye nusayrilik esariyye'.split(' ');
 // id, ad, grup, hicrî başlangıç, hicrî bitiş, çinideki hicrî tarih, özet, isimler, coğrafya, kavramlar
 const M0=[
 ['hadis','Ehl-i Hadîs (Hanbelîlik)','k',200,1448,'3. yy','Akaid konularında nakle bağlılığı ve kelâmî te’vilden kaçınmayı savundu. Mihne sırasında Ahmed b. Hanbel’in direnişi hareketin simgesi oldu; mirası Hanbelî ve Selefî çevrelerde sürdü.','Ahmed b. Hanbel, Osman b. Saîd ed-Dârimî, İbn Teymiyye','Bağdat, Horasan, Şam','Selef, haberî sıfatlar, bid‘at'],
@@ -150,6 +150,8 @@ const M0=[
 ['zeydiyye','Zeydiyye','s',122,1448,'122','Zeyd b. Ali’nin Kûfe’de Emevîlere karşı kıyamıyla başlar. İmâmeti, Hz. Fâtıma soyundan gelip hakkını açıkça talep eden ehil kişiye bağlar.','Zeyd b. Ali, Kāsım er-Ressî, Hâdî-İlelhak Yahyâ','Kûfe, Taberistan, Yemen','Hurûc, mefdûlün imâmeti'],
 ['imamiyye','İmâmiyye','s',260,1448,'260','On iki imam inancı, on birinci imamın 260’ta ölümünün ardından belirginleşti. Büyük gaybet 329’da başlar. Safevîlerle birlikte İran’ın resmî mezhebi oldu.','Küleynî, Şeyh Müfîd, Şerîf el-Murtazâ, Ebû Ca‘fer et-Tûsî','Irak, İran, Lübnan, Bahreyn, Azerbaycan','Nas, ismet, gaybet, mehdî'],
 ['ismailiyye','İsmâiliyye','s',148,1448,'148','Ca‘fer es-Sâdık’ın ölümünden sonra imâmeti oğlu İsmâil’in soyunda sürdürenlerce oluştu. Fâtımî Devleti’ni (297–567) kurdu; 487’de Nizârî ve Müsta‘lî kollarına ayrıldı.','Ubeydullah el-Mehdî, Hamîdüddin el-Kirmânî, Nâsır-ı Hüsrev, Hasan Sabbâh','Kuzey Afrika, Mısır, Suriye, İran, Yemen, Hindistan','Zâhir ve bâtın, da‘vet, te’vil'],
+['alevilik','Alevîlik (Kızılbaşlık)','a',850,1448,'9. yy','Anadolu ve Balkanlar’daki Türkmen topluluklarının Safeviyye tarikatı çevresinde birleşmesiyle belirginleşti. Osmanlı kaynaklarında Kızılbaş adıyla geçer; Alevî adı son dönemde yaygınlaştı. İnanç ve erkân, dede ocakları aracılığıyla aktarılır.','Şeyh Cüneyd, Şeyh Haydar, Şah İsmâil (Hatâyî), Pîr Sultan Abdal','Anadolu, Balkanlar, Azerbaycan, Avrupa’daki göçmen topluluklar','Dört kapı kırk makam, cem, dedelik ve ocak, musâhiplik'],
+['bektasilik','Bektaşîlik','a',669,1448,'7. yy','Hacı Bektâş-ı Velî’ye nispet edilen tarikattır; Balım Sultan (ö. 922) eliyle kurumlaştı. Yeniçeri Ocağı ile yakın bağı vardı; ocağın kaldırıldığı 1241’de tekkeleri kapatıldı. Balkanlar’da, özellikle Arnavutluk’ta varlığını sürdürdü.','Hacı Bektâş-ı Velî, Abdal Mûsâ, Kaygusuz Abdal, Balım Sultan','Anadolu, Rumeli, Arnavutluk, Mısır','Babalık ve dedebabalık, ikrar, Hak-Muhammed-Ali, nefes'],
 ['ibadiyye','İbâdîlik','h',65,1448,'1. yy','Adını Abdullah b. İbâd’dan alır; ilmî kuruluşunda Câbir b. Zeyd’in payı büyüktür. Aşırı Hâricî kollardan ayrılarak Basra’da teşekkül etti ve bugün de yaşamaktadır.','Abdullah b. İbâd, Câbir b. Zeyd, Ebû Ubeyde Müslim','Basra, Umman, Cezayir (Mzab), Libya, Tunus (Cerbe)','Küfrân-ı nimet, velâyet ve berâet, kitmân'],
 ['haricilik','Hâricîlik','h',37,290,'37','Sıffîn Savaşı’ndaki hakem olayına (tahkim) karşı çıkarak Hz. Ali’nin ordusundan ayrılanlarla başladı. Ezârika, Necedât ve Sufriyye gibi kollara bölündü; ılımlı kolu İbâdiyye dışında zamanla ortadan kalktı.','Abdullah b. Vehb er-Râsibî, Nâfi‘ b. Ezrak, Necde b. Âmir','Irak, İran, Arabistan, Kuzey Afrika','Tahkim, tekfir, büyük günah, imâmet'],
 ['murcie','Mürcie','h',75,390,'1. yy','Hz. Osman ve Hz. Ali hakkındaki hükmü Allah’a bırakan tavırdan doğdu. Ameli imanın tanımının dışında tutması, yeni Müslüman olan topluluklar arasında karşılık buldu.','Hasan b. Muhammed b. Hanefiyye, Zer b. Abdullah, Cehm b. Safvân (tartışmalı)','Kûfe, Horasan, Mâverâünnehir','İrcâ, iman-amel ayrımı'],
@@ -192,13 +194,15 @@ const A=0,B=1448,pc=y=>(y-A)/(B-A)*100;
 $('axis').innerHTML=[100,300,500,700,900,1100,1300].map(y=>`<i style="left:${pc(y)}%">${y}</i>`).join('');
 
 const star=(cx,cy,R)=>Array.from({length:16},(_,i)=>{const r=i%2?R*.7654:R,a=i*Math.PI/8;return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}).join(' ');
-const F={h:['#c93a25','#fff'],s:['#fff','#1d3f9c'],k:['#1d3f9c','#fff']};
+const F={h:['#c93a25','#fff'],a:['#1f7a4d','#fff'],s:['#fff','#1d3f9c'],k:['#1d3f9c','#fff']};
 const mq=matchMedia('(max-width:560px)');
 function tiles(){
-  const C=mq.matches?3:4,R=12/C,W=C*200,H=R*200;let o='';
-  for(let x=0;x<=C;x++)for(let y=0;y<=R;y++){const X=x*200,Y=y*200;
+  const C=mq.matches?3:5,R=TO.length/C,W=C*200,H=R*200;let o='';
+  const D8=(x,y)=>`<polygon points="${star(x,y,98)}" fill="#a9dfe0" stroke="#fff" stroke-width="4"/>`;
+  for(let x=0;x<C;x++)o+=D8(x*200+100,-100)+D8(x*200+100,H+100);
+  for(let x=0;x<=C;x++)for(let y=-1;y<=R+1;y++){const X=x*200,Y=y*200;
     o+=`<g transform="translate(${X} ${Y})" fill="none" stroke="#fff" stroke-width="2.5">`+[0,90,180,270].map(a=>`<path transform="rotate(${a})" d="M0-10C-20-30-14-52 0-70C14-52 20-30 0-10Z" fill="#a9dfe0" stroke="none"/><path transform="rotate(${a+45})" d="M0-8L0-34" opacity=".8"/>`).join('')+`<circle r="9" fill="#c93a25" stroke="none"/></g>`}
-  TO.forEach((id,i)=>{const m=M.find(v=>v[0]===id),x=i%C*200+100,y=(i/C|0)*200+100,[f,t]=F[m[2]];
+  TO.forEach((id,i)=>{const m=M.find(v=>v[0]===id),x=i%C*200+100,y=(i/C|0)*200+100;if(!m){o+=D8(x,y);return}const [f,t]=F[m[2]];
     o+=`<g role="button" tabindex="0" data-id="${m[0]}" aria-label="${esc(m[1])}, ${esc(m[5])}"><polygon points="${star(x,y,98)}" fill="${f}" stroke="#fff" stroke-width="4"/><polygon class="o" points="${star(x,y,84)}" stroke="${t}"/><text x="${x}" y="${y+2}" fill="${t}">${esc(m[1].replace(/\s*\(.*/,''))}</text><text class="y" x="${x}" y="${y+27}" fill="${t}">${esc(m[5])}</text></g>`});
   $('tiles').setAttribute('viewBox',`0 0 ${W} ${H}`);$('tiles').innerHTML=o}
 function rows(){
