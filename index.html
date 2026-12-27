@@ -141,7 +141,7 @@ footer ul{margin:0;padding:0;list-style:none}footer li a{display:inline-flex;min
 const $=i=>document.getElementById(i);
 const G={k:'Ehl-i Sünnet',s:'Şiîlik',a:'Alevîlik-Bektaşîlik',h:'Diğer mezhepler'};
 // çini panodaki sıra (renkler dağılsın diye)
-const TO='hadis haricilik zeydiyye ibadiyye alevilik murcie imamiyye - maturidiyye mutezile bektasilik kerramiyye ismailiyye nusayrilik esariyye'.split(' ');
+const TO='hadis haricilik zeydiyye ibadiyye alevilik murcie imamiyye k maturidiyye mutezile bektasilik kerramiyye ismailiyye nusayrilik esariyye'.split(' ');
 // id, ad, grup, hicrî başlangıç, hicrî bitiş, çinideki hicrî tarih, özet, isimler, coğrafya, kavramlar
 const M0=[
 ['hadis','Ehl-i Hadîs (Hanbelîlik)','k',200,1448,'3. yy','Akaid konularında nakle bağlılığı ve kelâmî te’vilden kaçınmayı savundu. Mihne sırasında Ahmed b. Hanbel’in direnişi hareketin simgesi oldu; mirası Hanbelî ve Selefî çevrelerde sürdü.','Ahmed b. Hanbel, Osman b. Saîd ed-Dârimî, İbn Teymiyye','Bağdat, Horasan, Şam','Selef, haberî sıfatlar, bid‘at'],
@@ -202,11 +202,11 @@ function tiles(){
   for(let x=0;x<C;x++)o+=D8(x*200+100,-100)+D8(x*200+100,H+100);
   for(let x=0;x<=C;x++)for(let y=-1;y<=R+1;y++){const X=x*200,Y=y*200;
     o+=`<g transform="translate(${X} ${Y})" fill="none" stroke="#fff" stroke-width="2.5">`+[0,90,180,270].map(a=>`<path transform="rotate(${a})" d="M0-10C-20-30-14-52 0-70C14-52 20-30 0-10Z" fill="#a9dfe0" stroke="none"/><path transform="rotate(${a+45})" d="M0-8L0-34" opacity=".8"/>`).join('')+`<circle r="9" fill="#c93a25" stroke="none"/></g>`}
-  TO.forEach((id,i)=>{const m=M.find(v=>v[0]===id),x=i%C*200+100,y=(i/C|0)*200+100;if(!m){o+=D8(x,y);return}const [f,t]=F[m[2]];
+  TO.forEach((id,i)=>{const m=M.find(v=>v[0]===id),x=i%C*200+100,y=(i/C|0)*200+100;if(!m){o+=`<g role="button" tabindex="0" data-id="${id}" aria-label="${G[id]} başlığına git"><polygon points="${star(x,y,98)}" fill="${F[id][0]}" stroke="#fff" stroke-width="4"/><polygon class="o" points="${star(x,y,84)}" stroke="${F[id][1]}"/><text x="${x}" y="${y+8}" fill="${F[id][1]}">${G[id]}</text></g>`;return}const [f,t]=F[m[2]];
     o+=`<g role="button" tabindex="0" data-id="${m[0]}" aria-label="${esc(m[1])}, ${esc(m[5])}"><polygon points="${star(x,y,98)}" fill="${f}" stroke="#fff" stroke-width="4"/><polygon class="o" points="${star(x,y,84)}" stroke="${t}"/><text x="${x}" y="${y+2}" fill="${t}">${esc(m[1].replace(/\s*\(.*/,''))}</text><text class="y" x="${x}" y="${y+27}" fill="${t}">${esc(m[5])}</text></g>`});
   $('tiles').setAttribute('viewBox',`0 0 ${W} ${H}`);$('tiles').innerHTML=o}
 function rows(){
-  $('rows').innerHTML=Object.entries(G).map(([g,ad])=>`<h3 class="grp"><span class="${g}"></span>${ad}</h3>`+M.filter(m=>m[2]===g).map(m=>{const on=st.open===m[0];
+  $('rows').innerHTML=Object.entries(G).map(([g,ad])=>`<h3 class="grp" id="g-${g}" tabindex="-1"><span class="${g}"></span>${ad}</h3>`+M.filter(m=>m[2]===g).map(m=>{const on=st.open===m[0];
     return `<button class="row" id="r-${m[0]}" data-id="${m[0]}" aria-expanded="${on}" aria-controls="d-${m[0]}"><span><span ${at(`m.${m[0]}.1`)}>${esc(m[1])}</span></span><span class="track"><span class="bar ${m[2]}" style="left:${pc(m[3])}%;width:${pc(m[4])-pc(m[3])}%"></span></span></button><div class="more" id="d-${m[0]}"${on?'':' hidden'}><p ${at(`m.${m[0]}.6`)}>${esc(m[6])}</p><dl><div><dt>Öne çıkan isimler</dt><dd ${at(`m.${m[0]}.7`)}>${esc(m[7])}</dd></div><div><dt>Coğrafya</dt><dd ${at(`m.${m[0]}.8`)}>${esc(m[8])}</dd></div><div><dt>Temel kavramlar</dt><dd ${at(`m.${m[0]}.9`)}>${esc(m[9])}</dd></div></dl>${D.some(a=>a.m.includes(m[0]))?`<button class="copy" data-m="${m[0]}">Makaleler (${D.filter(a=>a.m.includes(m[0])).length})</button>`:''}</div>`}).join('')).join('')}
 const norm=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f‘’']/g,'').replace(/ı/g,'i');
 function src(){
@@ -220,7 +220,7 @@ function src(){
   $('arts').innerHTML=W.map(a=>`<li${a.off?' class="off"':''}><div><a href="${esc(link(a))}"><b lang="tr" ${at(`a.${a.id}.t`)}>${esc(a.t)}</b></a><div ${at(`a.${a.id}.a`)}>${esc(a.a[0])}</div></div><span><span ${at(`a.${a.id}.j`)}>${esc(a.j)}</span>, ${esc(a.y)}<br>${esc(a.k)}</span><button class="copy" data-d="${D.indexOf(a)}">Künyeyi kopyala</button></li>`).join('');
   $('all').hidden=W.length===E.length;$('all').textContent=`Daha fazla göster (${W.length}/${E.length})`;
   $('none').textContent=L.length||E.length||!D0.length?'':'Bu aramayla eşleşen kaynak yok. Daha kısa bir sözcük deneyin.'}
-function pick(id){st.open=id;rows();$('r-'+id).scrollIntoView({block:'center'});$('r-'+id).focus({preventScroll:true})}
+function pick(id){const h=$('g-'+id);if(h){h.scrollIntoView();h.focus({preventScroll:true});return}st.open=id;rows();$('r-'+id).scrollIntoView({block:'center'});$('r-'+id).focus({preventScroll:true})}
 $('tiles').addEventListener('click',e=>{const g=e.target.closest('[data-id]');if(g)pick(g.dataset.id)});
 $('tiles').addEventListener('keydown',e=>{const g=e.target.closest('[data-id]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.id)}});
 $('rows').addEventListener('click',e=>{const x=e.target.closest('[data-m]');if(x){Object.assign(st,{m:x.dataset.m,q:'',k:'',y:'',max:0});$('q').value='';src();$('dpbox').scrollIntoView();$('dph').focus({preventScroll:true});return}const b=e.target.closest('.row');if(b){const id=b.dataset.id;st.open=st.open===id?'':id;rows();$('r-'+id).focus({preventScroll:true})}});
